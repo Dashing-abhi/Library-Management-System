@@ -1,0 +1,11 @@
+-- Add profile fields to admins table
+-- Run this migration to add profile information columns
+
+ALTER TABLE admins ADD COLUMN phone VARCHAR(20) DEFAULT NULL AFTER email;
+ALTER TABLE admins ADD COLUMN address TEXT DEFAULT NULL AFTER phone;
+ALTER TABLE admins ADD COLUMN institution_name VARCHAR(255) DEFAULT NULL AFTER address;
+ALTER TABLE admins ADD COLUMN city VARCHAR(100) DEFAULT NULL AFTER institution_name;
+ALTER TABLE admins ADD COLUMN state VARCHAR(100) DEFAULT NULL AFTER city;
+ALTER TABLE admins ADD COLUMN bio TEXT DEFAULT NULL AFTER state;
+ALTER TABLE admins ADD COLUMN profile_picture VARCHAR(255) DEFAULT NULL AFTER bio;
+ALTER TABLE admins ADD COLUMN updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP AFTER profile_picture;
